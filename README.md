@@ -60,3 +60,38 @@ The sample inputs cover customers, products, orders, and order items. They inten
 - Workflow orchestration and batch monitoring
 
 
+
+
+## Portfolio walkthrough
+
+Present this repository as an implementation blueprint and build exercise, not as a pre-exported PowerCenter repository package:
+
+1. Explain the source files and the business grain of each entity.
+2. Walk through the source-to-target mapping and identify validation rules.
+3. Explain the staging, dimension, and fact load sequence.
+4. Describe how duplicate, invalid-date, unknown-product, and invalid-quantity records are routed or recorded.
+5. Explain the daily workflow, session dependencies, parameterization, and restart considerations.
+6. Run the target SQL checks and discuss reconciliation between source and target counts.
+
+## Evidence to add from your PowerCenter environment
+
+After building and executing the mappings in a licensed Informatica PowerCenter environment, add genuine screenshots under `docs/screenshots/`:
+
+- Designer mapping canvas for the staging and fact mappings.
+- Workflow Manager view showing task dependencies.
+- Successful workflow monitor run and session status.
+- Session log excerpt with sensitive paths, usernames, and connection details removed.
+- SQL query output showing target row counts and reject/batch-control results.
+
+If you have not executed a mapping yet, label the screenshot or evidence as a design preview. Never imply that a workflow ran successfully based only on its specification.
+
+## Interview topics
+
+Be ready to explain lookup cache choices, Router versus Filter, update strategy, transaction boundaries, reject handling, parameter files, workflow recovery, SCD Type 1 behaviour, and source-to-target reconciliation. Tie each answer to the corresponding mapping or workflow specification in this repository.
+
+## Scope and reproducibility
+
+- This repository contains design specifications, sample data, SQL, and a build checklist; it is not an importable PowerCenter export.
+- PowerCenter version, repository services, database connectivity, and local file paths must be configured in your own licensed environment.
+- Use only synthetic/sample data in public commits. Redact connection strings, hostnames, usernames, and internal logs before publishing evidence.
+
